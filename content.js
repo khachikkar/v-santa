@@ -35,7 +35,7 @@ window.VARD_SANTA_CONTENT = {
         title: "11.12",
         intro: "Vard’s Vienna flight day.",
         items: [],
-        artImage: "assets/vienna-guide/reindeer-flight.png",
+        artImage: "assets/vienna-guide/reindeer-flight.jpg",
         artAlt: "A red-nosed reindeer looking through an airplane window above snowy clouds.",
         action: "Add to your calendar"
       },
@@ -63,7 +63,7 @@ window.VARD_SANTA_CONTENT = {
           { title: "Kaiserschmarrn + Punsch", note: "Shredded pancake and a warm market drink." }
         ],
         art: "food",
-        artImage: "assets/vienna-guide/cocoa.png",
+        artImage: "assets/vienna-guide/cocoa.jpg",
         artAlt: "Illustration of a Christmas mug of hot chocolate with marshmallows and cookies.",
         preferImage: true
       },
@@ -89,9 +89,9 @@ window.VARD_SANTA_CONTENT = {
     { id: "podium", image: "podium.png", label: "Closing argument", gameLabel: "Խոսքը վերցնում եմ", meaning: "And another thing, while I have the floor…", usageCount: 91 }
   ],
   photos: [
-    { image: "assets/photos/vard-01.png", caption: "Photo 01 — we’ll choose the story together", alt: "Vard standing in a white top and dark jeans beside tropical plants", tone: "soft" },
-    { image: "assets/photos/vard-02.png", caption: "Photo 02 — caption coming later", alt: "Vard posing in a warmly lit room beside a yellow chair", tone: "warm" },
-    { image: "assets/photos/vard-03.png", caption: "Photo 03 — add the inside joke later", alt: "Close-up portrait of Vard outdoors among plants", tone: "cool" }
+    { image: "assets/photos/vard-01.jpg", caption: "Photo 01 — we’ll choose the story together", alt: "Vard standing in a white top and dark jeans beside tropical plants", tone: "soft" },
+    { image: "assets/photos/vard-02.jpg", caption: "Photo 02 — caption coming later", alt: "Vard posing in a warmly lit room beside a yellow chair", tone: "warm" },
+    { image: "assets/photos/vard-03.jpg", caption: "Photo 03 — add the inside joke later", alt: "Close-up portrait of Vard outdoors among plants", tone: "cool" }
   ],
   rounds: [
     { scenario: "Բացում ենք FINAL_final_v7 ֆայլը, ու հենց նոր մեկնաբանություն է եկել։", stickers: ["stern", "pink-sweater", "favorite"], santaPick: "stern" },

@@ -354,10 +354,10 @@
 
   templateImage.onload = () => { templateReady = true; renderNewspaper(); };
   templateImage.onerror = () => { newspaperStatus.textContent = "The newspaper template could not load. Refresh the page and try again."; };
-  templateImage.src = "assets/newspaper/santa-template.png";
+  templateImage.src = "assets/newspaper/santa-template.jpg";
   portraitImage.onload = () => { portraitReady = true; renderNewspaper(); };
   portraitImage.onerror = () => { newspaperStatus.textContent = "The starter photo could not load. Choose an image to continue."; };
-  portraitImage.src = "assets/photos/vard-03.png";
+  portraitImage.src = "assets/photos/vard-03.jpg";
   headlineInput.addEventListener("input", renderNewspaper);
   newspaperPhotoInput.addEventListener("change", () => {
     const file = newspaperPhotoInput.files?.[0];

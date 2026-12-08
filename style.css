@@ -53,7 +53,7 @@ body{padding-top:25px}header,main,footer{position:relative;z-index:8}.holiday-li
 @media(prefers-reduced-motion:reduce){.music-toggle.is-playing .music-icon{animation:none}}
 
 /* Use Zoya's original Figma canvas image as the sticker board artwork */
-.sticker-stage{position:relative;aspect-ratio:1355 / 801;min-height:0;padding:0;overflow:hidden;border:1px solid #d8d2c4;background:#fffaf3 url("assets/photos/zoya.png") center 33% / 109.8% auto no-repeat}
+.sticker-stage{position:relative;aspect-ratio:1355 / 801;min-height:0;padding:0;overflow:hidden;border:1px solid #d8d2c4;background:#fffaf3 url("assets/photos/zoya.jpg") center 33% / 109.8% auto no-repeat}
 .sticker-cloud{position:absolute;inset:0;display:block}
 .sticker-item{position:absolute;display:block;width:max-content;height:auto;margin:0;padding:0;transform:translate(-50%,-50%)}
 .sticker-item img{display:none}
@@ -72,7 +72,7 @@ body{padding-top:25px}header,main,footer{position:relative;z-index:8}.holiday-li
 @media(max-width:390px){.sticker-tag{font-size:6px;min-height:19px;padding:3px 4px}.sticker-item-favorite .sticker-tag{min-height:30px}.sticker-item-podium img{width:40px;max-height:72px}}
 
 /* The board uses the exact Zoya image from the project assets. */
-.sticker-stage{aspect-ratio:1355 / 801;min-height:0;padding:0;overflow:hidden;border:1px solid #d8d2c4;background:#fffaf3 url("assets/photos/zoya.png") center 33% / 109.8% auto no-repeat}
+.sticker-stage{aspect-ratio:1355 / 801;min-height:0;padding:0;overflow:hidden;border:1px solid #d8d2c4;background:#fffaf3 url("assets/photos/zoya.jpg") center 33% / 109.8% auto no-repeat}
 .sticker-cloud{position:absolute;inset:0;display:block}
 .sticker-item{position:absolute;display:block;width:max-content;height:auto;margin:0;padding:0;transform:translate(-50%,-50%)}
 .sticker-item img{display:none}
