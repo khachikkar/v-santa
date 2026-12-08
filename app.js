@@ -4,6 +4,17 @@
   const stickerById = Object.fromEntries(content.stickers.map(sticker => [sticker.id, sticker]));
   document.querySelectorAll("[data-santa]").forEach(node => { node.textContent = content.identity; });
   document.querySelectorAll("[data-funny-facts]").forEach(node => { node.textContent = content.relationshipNote; });
+  const friendshipFactList = document.getElementById("friendship-fact-list");
+  if (friendshipFactList && Array.isArray(content.friendshipFacts)) {
+    friendshipFactList.innerHTML = content.friendshipFacts.map(fact => `<li><strong>${fact.label}</strong><span>${fact.text}</span></li>`).join("");
+  }
+  const makingOf = content.makingOf;
+  if (makingOf) {
+    document.getElementById("making-of-eyebrow").textContent = makingOf.eyebrow;
+    document.getElementById("making-of-title").textContent = makingOf.title;
+    document.getElementById("making-of-stats").innerHTML = makingOf.stats.map(stat => `<article class="making-stat"><p>${stat.label}</p><strong>${stat.value}</strong><span>${stat.note}</span></article>`).join("");
+    document.getElementById("making-of-update").textContent = makingOf.updateNote;
+  }
 
   // One opt-in Jingle Bells track for the top-bar music control.
   const musicButton = document.getElementById("music-toggle");
@@ -394,6 +405,64 @@
   const wishInput = document.getElementById("wish-message");
   const status = document.getElementById("wish-status");
   const reply = document.getElementById("santa-reply");
+  const fireworksButton = document.getElementById("fireworks-button");
+  const fireworksCanvas = document.getElementById("fireworks-canvas");
+  const fireworksStatus = document.getElementById("fireworks-status");
+  const fireworksContext = fireworksCanvas.getContext("2d");
+  let fireworksFrame = 0;
+  function launchFireworks() {
+    cancelAnimationFrame(fireworksFrame);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    fireworksCanvas.width = Math.floor(window.innerWidth * ratio);
+    fireworksCanvas.height = Math.floor(window.innerHeight * ratio);
+    fireworksCanvas.style.width = `${window.innerWidth}px`;
+    fireworksCanvas.style.height = `${window.innerHeight}px`;
+    fireworksContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    fireworksCanvas.classList.add("is-active");
+    fireworksStatus.textContent = "Santa’s fireworks are going off!";
+    const colors = ["#c83d3c", "#f1ca75", "#69a985", "#f7f4eb", "#e78471"];
+    const particles = [];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bursts = [
+      [window.innerWidth * .12, window.innerHeight * .28],
+      [window.innerWidth * .32, window.innerHeight * .18],
+      [window.innerWidth * .52, window.innerHeight * .34],
+      [window.innerWidth * .72, window.innerHeight * .2],
+      [window.innerWidth * .9, window.innerHeight * .4]
+    ];
+    bursts.forEach(([x, y]) => {
+      for (let i = 0; i < 42; i += 1) {
+        const angle = Math.PI * 2 * i / 42 + Math.random() * .12;
+        const speed = 1.5 + Math.random() * 4.2;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, age: 0, life: 800 + Math.random() * 600, size: 2 + Math.random() * 3, color: colors[Math.floor(Math.random() * colors.length)] });
+      }
+    });
+    const start = performance.now();
+    let previous = start;
+    function draw(now) {
+      const step = Math.min((now - previous) / 16.67, 2);
+      previous = now;
+      fireworksContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles.forEach(particle => {
+        particle.age += 16.67 * step;
+        particle.x += particle.vx * step;
+        particle.y += particle.vy * step;
+        particle.vy += .055 * step;
+        particle.vx *= .991;
+        particle.vy *= .991;
+        fireworksContext.globalAlpha = Math.max(0, 1 - particle.age / particle.life);
+        fireworksContext.fillStyle = particle.color;
+        fireworksContext.beginPath();
+        fireworksContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        fireworksContext.fill();
+      });
+      fireworksContext.globalAlpha = 1;
+      if (!reducedMotion && now - start < 1800) fireworksFrame = requestAnimationFrame(draw);
+      else setTimeout(() => { fireworksCanvas.classList.remove("is-active"); fireworksContext.clearRect(0, 0, window.innerWidth, window.innerHeight); }, reducedMotion ? 1200 : 350);
+    }
+    fireworksFrame = requestAnimationFrame(draw);
+  }
+  fireworksButton.addEventListener("click", launchFireworks);
   const localPreview = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
   form.addEventListener("submit", async event => {
     event.preventDefault();

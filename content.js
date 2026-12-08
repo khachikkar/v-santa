@@ -7,6 +7,25 @@ window.VARD_SANTA_CONTENT = {
   recipient: "Vard Ohanyan",
   identity: "Your Secret Santa",
   relationshipNote: "To decide together",
+  makingOf: {
+    eyebrow: "MADE WITH CARE · PROJECT NOTES",
+    title: "Behind the little gift",
+    stats: [
+      { label: "Time invested", value: "Counted in revisions", note: "Exact hours weren’t tracked." },
+      { label: "Energy included", value: "100%", note: "Thought put into every detail." },
+      { label: "Creativity", value: "MAX", note: "Festive ideas, carefully art-directed." }
+    ],
+    updateNote: "New features every week · check back to see what’s next."
+  },
+  friendshipFacts: [
+    { label: "Մեր ծանոթության սկիզբը", text: "Մատնահարդարման ժամանակ՝ ծանոթիս տանը։ Վարդը բավականին համեստ էր։" },
+    { label: "Գաղտնի կոդը", text: "«Օվ իմանաաա, օվ իմանաաա… դու էլ ես ջոգող»։" },
+    { label: "Neurconnecters-ի ապացույցը", text: "Նույն սմայլիկը, նույն ռիլը կամ նույն միտքը՝ միաժամանակ։" },
+    { label: "Եվա քուրիկի տեսանկյունից", text: "Իրար քոմենթում ենք Եվա քուրիկի տեսանկյունից։" },
+    { label: "Ով է ուշ պատասխանում", text: "Ես։ Վարդը նեղանում է, երբ պատահաբար չեմ տեսնում հաղորդագրությունը կամ մի քիչ ուշ եմ պատասխանում։" },
+    { label: "Մեր հիշողություններից", text: "Գնթունիկ։" },
+    { label: "Տարվա կոչումը", text: "The Gossip Gods of the Year" }
+  ],
   viennaGuide: {
     eventTitle: "Vard’s Vienna flight date · 11.12",
     calendarDate: "20261211",

@@ -38,6 +38,10 @@
           <p class="hero-intro">A little holiday note for my favorite Neurconnecter. Come for the Vienna daydreams, stay for the very serious sticker business.</p>
           <a class="button button-dark" href="#stickers">Lav eli Armennn hesa klacem <span aria-hidden="true">→</span></a>
           <p class="signature">Signed, <span data-santa>Your Secret Santa</span></p>
+          <details class="friendship-facts">
+            <summary>Մեր մասին՝ մի քանի փաստ</summary>
+            <ul id="friendship-fact-list"></ul>
+          </details>
           <span class="invitation-seal" aria-hidden="true">SANTA<br>APPROVED<br><strong>✳</strong></span>
         </div>
       </div>
@@ -135,7 +139,7 @@
           <p class="privacy-note"><span aria-hidden="true">🔒</span> This goes to Santa through the site’s private form inbox.</p>
           <button class="button button-red send-button" type="submit">Send my wish to Santa 🎁</button>
           <div class="wish-status" id="wish-status" role="status" aria-live="polite"></div>
-          <div class="santa-reply" id="santa-reply" hidden><span class="reply-label">SANTA HAS SEEN THE BRIEF</span><img src="assets/stickers/favorite.png" alt="Vard’s favorite smiling pink-striped sticker"></div>
+          <div class="santa-reply" id="santa-reply" hidden><img src="assets/stickers/dinosaur-onesie.png" alt="Santa’s dinosaur-onesie sticker reply"><button class="fireworks-button" id="fireworks-button" type="button">Push me</button><span class="sr-only" id="fireworks-status" aria-live="polite"></span></div>
         </form>
       </div>
       <div class="wish-stamp" aria-hidden="true">NORTH<br>POLE<br><span>✓</span></div>
@@ -147,6 +151,15 @@
     <div class="dialog-photo" id="dialog-photo"></div>
     <p id="dialog-caption"></p>
   </dialog>
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <section class="making-of-section" id="making-of" aria-labelledby="making-of-title">
+    <div class="making-of-card">
+      <p class="eyebrow" id="making-of-eyebrow">THE MAKING-OF REPORT</p>
+      <h2 id="making-of-title">A little creative audit</h2>
+      <div class="making-of-stats" id="making-of-stats"></div>
+      <p class="making-of-update" id="making-of-update">NEW FEATURES, EVERY WEEK. UPDATE &amp; SEE WHAT’S NEXT.</p>
+    </div>
+  </section>
   <footer><span>Made with care, one revision, and an unreasonable number of reaction stickers.</span><span>© 2026 · <span data-santa>Your Secret Santa</span></span></footer>
 </body>
 </html>
