@@ -5,69 +5,127 @@
   document.querySelectorAll("[data-santa]").forEach(node => { node.textContent = content.identity; });
   document.querySelectorAll("[data-funny-facts]").forEach(node => { node.textContent = content.relationshipNote; });
 
-  // One opt-in, synthesized Jingle Bells melody for the top-bar music control.
+  // One opt-in Jingle Bells track for the top-bar music control.
   const musicButton = document.getElementById("music-toggle");
   const musicLabel = document.getElementById("music-label");
-  let musicContext = null;
-  let musicTimer = 0;
-  let musicIndex = 0;
-  const melody = [
-    [493.88,.28],[493.88,.28],[493.88,.56],[493.88,.28],[493.88,.28],[493.88,.56],
-    [493.88,.28],[587.33,.28],[392,.38],[440,.16],[493.88,.72],
-    [523.25,.28],[523.25,.28],[523.25,.38],[523.25,.28],[523.25,.28],[493.88,.28],[493.88,.28],[493.88,.16],[493.88,.16],[440,.28],[440,.28],[493.88,.28],[440,.56],[587.33,.56]
-  ];
-  function playNextMusicNote() {
-    if (!musicContext || musicContext.state !== "running") return;
-    const [frequency, duration] = melody[musicIndex];
-    musicIndex = (musicIndex + 1) % melody.length;
-    const now = musicContext.currentTime;
-    const oscillator = musicContext.createOscillator();
-    const volume = musicContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    volume.gain.setValueAtTime(.0001, now);
-    volume.gain.exponentialRampToValueAtTime(.045, now + .025);
-    volume.gain.exponentialRampToValueAtTime(.0001, now + duration * .88);
-    oscillator.connect(volume).connect(musicContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration * .9);
-    musicTimer = window.setTimeout(playNextMusicNote, duration * 1000);
-  }
-  async function stopMusic() {
-    window.clearTimeout(musicTimer);
-    musicTimer = 0;
-    if (musicContext) {
-      const contextToClose = musicContext;
-      musicContext = null;
-      await contextToClose.close();
-    }
+  const holidaySong = document.getElementById("holiday-song");
+  function stopMusic() {
+    holidaySong.pause();
+    holidaySong.currentTime = 0;
     musicButton.classList.remove("is-playing");
     musicButton.setAttribute("aria-pressed", "false");
     musicButton.setAttribute("aria-label", "Play Jingle Bells");
     musicLabel.textContent = "Play Jingle Bells";
   }
   musicButton.addEventListener("click", async () => {
-    if (musicContext) {
-      await stopMusic();
+    if (!holidaySong.paused) {
+      stopMusic();
       return;
     }
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      musicLabel.textContent = "Audio unavailable";
+    try {
+      await holidaySong.play();
+    } catch {
+      musicLabel.textContent = "Tap to retry Jingle Bells";
       return;
     }
-    musicContext = new AudioContextClass();
-    await musicContext.resume();
-    musicIndex = 0;
     musicButton.classList.add("is-playing");
     musicButton.setAttribute("aria-pressed", "true");
     musicButton.setAttribute("aria-label", "Pause Jingle Bells");
     musicLabel.textContent = "Pause Jingle Bells";
-    playNextMusicNote();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && musicContext) stopMusic();
+    if (document.hidden && !holidaySong.paused) stopMusic();
   });
+  holidaySong.addEventListener("pause", () => {
+    if (!holidaySong.ended) {
+      musicButton.classList.remove("is-playing");
+      musicButton.setAttribute("aria-pressed", "false");
+      musicButton.setAttribute("aria-label", "Play Jingle Bells");
+      musicLabel.textContent = "Play Jingle Bells";
+    }
+  });
+
+  // Illustrated four-slide Vienna guide, with a downloadable all-day calendar file.
+  const viennaGuide = content.viennaGuide;
+  const slider = document.getElementById("vienna-slider");
+  const slideRoot = document.getElementById("vienna-slide");
+  const dotsRoot = document.getElementById("vienna-dots");
+  let viennaIndex = 0;
+  const viennaArt = {
+    calendar: `<svg viewBox="0 0 320 270" aria-hidden="true"><circle cx="160" cy="138" r="112" fill="#f3e4c3"/><path d="M57 89h206v132H57z" fill="#fffaf1" stroke="#18372d" stroke-width="5"/><path d="M57 89h206V57H57z" fill="#c83d3c"/><path d="M100 49v30m120-30v30" stroke="#18372d" stroke-width="9" stroke-linecap="round"/><path d="M81 119h157" stroke="#d8d1c2" stroke-width="3"/><text x="160" y="187" text-anchor="middle" fill="#18372d" font-size="78" font-weight="800" font-family="Arial">11</text><path d="m242 35 8 17 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="#e4b94f"/><circle cx="62" cy="46" r="11" fill="#47745e"/><path d="m48 247 15-26 15 26h-9v18H57v-18z" fill="#285648"/></svg>`,
+    sights: `<svg viewBox="0 0 320 270" aria-hidden="true"><circle cx="160" cy="137" r="112" fill="#e8efe1"/><path d="M50 215h222" stroke="#18372d" stroke-width="5"/><path d="M64 214V155l42-27 42 27v59" fill="#f2c96e" stroke="#18372d" stroke-width="4"/><path d="M79 157v57m27-58v58m27-57v57" stroke="#fffaf1" stroke-width="8"/><path d="M155 214V106l31-31 31 31v108" fill="#c83d3c" stroke="#18372d" stroke-width="4"/><path d="M171 110h30v104h-30z" fill="#fffaf1"/><path d="M179 110V70h14v40m-8-56 1-16 8 16" fill="none" stroke="#18372d" stroke-width="5"/><path d="M217 214v-72l25-22 25 22v72" fill="#4b7b63" stroke="#18372d" stroke-width="4"/><path d="M226 151h32M226 174h32M226 197h32" stroke="#fffaf1" stroke-width="6"/><path d="M48 92c17-30 37-30 54 0M228 65c17-28 35-28 52 0" fill="none" stroke="#47745e" stroke-width="7" stroke-linecap="round"/><circle cx="65" cy="57" r="8" fill="#c83d3c"/><circle cx="261" cy="90" r="7" fill="#e4b94f"/></svg>`,
+    food: `<svg viewBox="0 0 320 270" aria-hidden="true"><circle cx="160" cy="137" r="112" fill="#f6e9d9"/><ellipse cx="141" cy="171" rx="88" ry="48" fill="#fffaf1" stroke="#18372d" stroke-width="5"/><ellipse cx="141" cy="171" rx="65" ry="30" fill="#d8e2d0"/><path d="M95 172q17-44 55-28t37 33q-41 24-92-5" fill="#dfa646" stroke="#aa6f2e" stroke-width="4"/><path d="m112 157 44 24m-50-7 35 21m-15-37 43 24" stroke="#f9d57b" stroke-width="4"/><path d="M204 111h54v53a27 27 0 0 1-54 0z" fill="#fffaf1" stroke="#18372d" stroke-width="5"/><path d="M258 123h14a17 17 0 0 1 0 34h-15" fill="none" stroke="#18372d" stroke-width="5"/><path d="M214 102c-12-15 12-16 0-31m26 31c-12-15 12-16 0-31" fill="none" stroke="#c83d3c" stroke-width="4" stroke-linecap="round"/><path d="M77 82h49v37H77z" fill="#6b2f2b"/><path d="M77 82h49v8H77zm0 16h49m-49 16h49" stroke="#f2c96e" stroke-width="4"/><circle cx="234" cy="198" r="5" fill="#c83d3c"/><path d="m70 215 12-18 12 18z" fill="#47745e"/></svg>`,
+    packing: `<svg viewBox="0 0 320 270" aria-hidden="true"><circle cx="160" cy="137" r="112" fill="#e7ece3"/><rect x="67" y="112" width="181" height="119" rx="18" fill="#c83d3c" stroke="#18372d" stroke-width="5"/><path d="M120 111V87a27 27 0 0 1 54 0v24" fill="none" stroke="#18372d" stroke-width="8"/><path d="M157 120h33v101h-33z" fill="#e9b763"/><path d="M82 151h52v18H82zm0 35h52v18H82z" fill="#f6d68b"/><path d="M214 89c-19-25-43 1-24 19 16 15 27 18 27 18s11-3 27-18c19-18-5-44-24-19z" fill="#c83d3c" stroke="#18372d" stroke-width="4"/><path d="M222 126c-20 16-20 35 0 49 20-14 20-33 0-49z" fill="#4b7b63"/><path d="M80 89h50v13H80zm25-25v50" stroke="#18372d" stroke-width="7" stroke-linecap="round"/><circle cx="263" cy="75" r="14" fill="#e4b94f"/><path d="m256 75 5 5 10-12" fill="none" stroke="#18372d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  };
+  function calendarEscape(value) {
+    return String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  }
+  function downloadViennaCalendar(button) {
+    const start = viennaGuide.calendarDate;
+    const [year, month, day] = [Number(start.slice(0, 4)), Number(start.slice(4, 6)), Number(start.slice(6, 8))];
+    const nextDay = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10).replaceAll("-", "");
+    const stamp = new Date().toISOString().replaceAll("-", "").replaceAll(":", "").replace(/\.\d{3}/, "");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vard Santa//Vienna Guide//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT", "UID:vard-vienna-20261211@vard-santa", `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${nextDay}`,
+      `SUMMARY:${calendarEscape(viennaGuide.eventTitle)}`, "LOCATION:Vienna, Austria",
+      "DESCRIPTION:Vienna day guide. All itinerary times are Vienna local time (CET, UTC+1).", "END:VEVENT", "END:VCALENDAR", ""
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "vard-vienna-11-dec-2026.ics";
+    link.click();
+    URL.revokeObjectURL(url);
+    button.textContent = "Calendar file ready ✓";
+  }
+  function renderViennaSlide() {
+    const slide = viennaGuide.slides[viennaIndex];
+    const rows = slide.items.map(item => `<li class="vienna-stop${item.time ? "" : " no-time"}">${item.time ? `<span class="vienna-time">${item.time}</span>` : ""}<div><strong>${item.title}</strong><span>${item.note}</span></div></li>`).join("");
+    const action = slide.action ? `<button type="button" class="calendar-download" id="calendar-download">${slide.action} <span aria-hidden="true">↗</span></button>` : "";
+    const source = slide.link ? `<a class="vienna-source" href="${slide.link.url}" target="_blank" rel="noreferrer">${slide.link.label} ↗</a>` : "";
+    const eyebrow = slide.eyebrow ? `<p class="eyebrow">${slide.eyebrow}</p>` : "";
+    const intro = slide.intro ? `<p class="vienna-intro">${slide.intro}</p>` : "";
+    const stops = rows ? `<ul class="vienna-stops">${rows}</ul>` : "";
+    const illustration = slide.artImage
+      ? `<img class="vienna-art-image" src="${slide.artImage}" alt="${slide.artAlt}">`
+      : viennaArt[slide.art];
+    slideRoot.innerHTML = `<div class="vienna-slide-layout${slide.solo ? " vienna-solo" : ""}"><div class="vienna-slide-copy">${eyebrow}<h3>${slide.title}</h3>${intro}${stops}${action}${source}</div><div class="vienna-art">${illustration}</div></div><span class="vienna-page-number">${String(viennaIndex + 1).padStart(2,"0")} / ${String(viennaGuide.slides.length).padStart(2,"0")}</span>`;
+    slideRoot.dataset.slide = String(viennaIndex);
+    dotsRoot.replaceChildren();
+    viennaGuide.slides.forEach((entry, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "vienna-dot";
+      dot.setAttribute("aria-label", `Go to slide ${index + 1}: ${entry.eyebrow}`);
+      dot.setAttribute("aria-current", index === viennaIndex ? "true" : "false");
+      dot.addEventListener("click", () => { viennaIndex = index; renderViennaSlide(); });
+      dotsRoot.append(dot);
+    });
+    document.getElementById("vienna-prev").disabled = viennaIndex === 0;
+    document.getElementById("vienna-next").disabled = viennaIndex === viennaGuide.slides.length - 1;
+    document.getElementById("calendar-download")?.addEventListener("click", event => downloadViennaCalendar(event.currentTarget));
+  }
+  document.getElementById("vienna-prev").addEventListener("click", () => { if (viennaIndex > 0) { viennaIndex -= 1; renderViennaSlide(); } });
+  document.getElementById("vienna-next").addEventListener("click", () => { if (viennaIndex < viennaGuide.slides.length - 1) { viennaIndex += 1; renderViennaSlide(); } });
+  slider.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" && viennaIndex < viennaGuide.slides.length - 1) { viennaIndex += 1; renderViennaSlide(); }
+    if (event.key === "ArrowLeft" && viennaIndex > 0) { viennaIndex -= 1; renderViennaSlide(); }
+  });
+  let swipeStartX = null;
+  slider.addEventListener("pointerdown", event => { swipeStartX = event.clientX; });
+  slider.addEventListener("pointerup", event => {
+    if (swipeStartX === null) return;
+    const distance = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(distance) < 55) return;
+    if (distance < 0 && viennaIndex < viennaGuide.slides.length - 1) viennaIndex += 1;
+    if (distance > 0 && viennaIndex > 0) viennaIndex -= 1;
+    renderViennaSlide();
+  });
+  slider.addEventListener("pointercancel", () => { swipeStartX = null; });
+  renderViennaSlide();
 
   // Sticker board: art and use counts only, arranged like a design canvas.
   const cloud = document.getElementById("sticker-cloud");

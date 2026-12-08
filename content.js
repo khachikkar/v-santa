@@ -7,6 +7,58 @@ window.VARD_SANTA_CONTENT = {
   recipient: "Vard Ohanyan",
   identity: "Your Secret Santa",
   relationshipNote: "To decide together",
+  viennaGuide: {
+    eventTitle: "Vard’s Vienna flight date · 11.12",
+    calendarDate: "20261211",
+    slides: [
+      {
+        eyebrow: "SAVE THE FLIGHT DATE",
+        title: "11.12",
+        intro: "Vard’s Vienna flight day.",
+        items: [],
+        artImage: "assets/vienna-guide/reindeer-flight.png",
+        artAlt: "A red-nosed reindeer looking through an airplane window above snowy clouds.",
+        action: "Add to your calendar"
+      },
+      {
+        eyebrow: "WHAT TO SEE",
+        title: "A little city loop.",
+        intro: "A flexible route, with room to wander and warm up.",
+        items: [
+          { title: "Stephansplatz & the old town", note: "Start at the cathedral and stroll the historic centre." },
+          { title: "Upper Belvedere", note: "See Klimt’s The Kiss and the palace gardens; check tickets before you go." },
+          { title: "Rathausplatz Christmas Market", note: "Wander the lights, stalls, and winter treats after dark." }
+        ],
+        art: "sights",
+        artImage: "assets/vienna-guide/rathaus-market.jpg",
+        artAlt: "Illustration of Vienna’s Rathausplatz Christmas market at night, with holiday stalls and the illuminated City Hall.",
+        link: { label: "Belvedere visitor info", url: "https://www.belvedere.at/en/visit" }
+      },
+      {
+        eyebrow: "WHAT TO EAT",
+        title: "A cocoa break, then Vienna.",
+        intro: "Santa insists this is important research.",
+        items: [
+          { title: "Wiener Schnitzel", note: "The classic crispy cutlet." },
+          { title: "Sachertorte", note: "Chocolate cake and a very proper café break." },
+          { title: "Kaiserschmarrn + Punsch", note: "Shredded pancake and a warm market drink." }
+        ],
+        art: "food",
+        artImage: "assets/vienna-guide/cocoa.png",
+        artAlt: "Illustration of a Christmas mug of hot chocolate with marshmallows and cookies.",
+        preferImage: true
+      },
+      {
+        eyebrow: "",
+        title: "AUSTRIAN CHOCOLATE",
+        intro: "",
+        items: [],
+        artImage: "assets/vienna-guide/austrian-chocolate.jpg",
+        artAlt: "A chocolate bar in a Santa hat in a snowy Christmas scene.",
+        solo: true
+      }
+    ]
+  },
   stickers: [
     { id: "favorite", image: "favorite.png", label: "The signature face", gameLabel: "Դե իհարկե…", meaning: "That face means you have already decided I’m wrong.", favorite: true, usageCount: 450 },
     { id: "hair-long", image: "hair-long.png", label: "Unexpected answer", gameLabel: "Անակնկալ պատասխան", meaning: "Plot twist. I did not have this on the brief.", usageCount: 177 },
@@ -23,11 +75,11 @@ window.VARD_SANTA_CONTENT = {
     { image: "assets/photos/vard-03.png", caption: "Photo 03 — add the inside joke later", alt: "Close-up portrait of Vard outdoors among plants", tone: "cool" }
   ],
   rounds: [
-    { scenario: "Բացում ենք FINAL_final_v7 ֆայլը, ու հենց նոր մեկնաբանություն է եկել։", stickers: ["stern", "pink-sweater", "favorite"], santaPick: null },
-    { scenario: "Ասում են՝ «մի փոքր փոփոխություն», հետո գալիս է 14 կետանոց ցանկը։", stickers: ["navy-suit", "podium", "favorite"], santaPick: null },
-    { scenario: "Նույն պահին նույն սթիքերն ենք ուղարկում։ Էլի։", stickers: ["favorite", "hair-long", "parcel"], santaPick: null },
-    { scenario: "Երկուսս էլ ասում ենք՝ «սա լավ միտք է»՝ ճիշտ նույն պահին։", stickers: ["favorite", "podium", "pink-sweater"], santaPick: null },
-    { scenario: "Արդեն փակում ենք համակարգիչը, բայց հիշում ենք՝ մի բան մոռացել էինք։", stickers: ["navy-suit", "hair-long", "stern"], santaPick: null },
-    { scenario: "Դու լրիվ անսպասելի պատասխան ես տալիս, հետո ուղարկում քո սիրելի դեմքը։", stickers: ["favorite", "parcel", "elder"], santaPick: null }
+    { scenario: "Բացում ենք FINAL_final_v7 ֆայլը, ու հենց նոր մեկնաբանություն է եկել։", stickers: ["stern", "pink-sweater", "favorite"], santaPick: "stern" },
+    { scenario: "Ասում են՝ «մի փոքր փոփոխություն», հետո գալիս է 14 կետանոց ցանկը։", stickers: ["navy-suit", "podium", "favorite"], santaPick: "navy-suit" },
+    { scenario: "Նույն պահին նույն սթիքերն ենք ուղարկում։ Էլի։", stickers: ["favorite", "hair-long", "parcel"], santaPick: "favorite" },
+    { scenario: "Երկուսս էլ ասում ենք՝ «սա լավ միտք է»՝ ճիշտ նույն պահին։", stickers: ["favorite", "podium", "pink-sweater"], santaPick: "pink-sweater" },
+    { scenario: "Արդեն փակում ենք համակարգիչը, բայց հիշում ենք՝ մի բան մոռացել էինք։", stickers: ["navy-suit", "hair-long", "stern"], santaPick: "hair-long" },
+    { scenario: "Դու լրիվ անսպասելի պատասխան ես տալիս, հետո ուղարկում քո սիրելի դեմքը։", stickers: ["favorite", "parcel", "elder"], santaPick: "elder" }
   ]
 };

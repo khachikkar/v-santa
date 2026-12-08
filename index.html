@@ -22,29 +22,39 @@
     <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Jingle Bells">
       <span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Play Jingle Bells</span>
     </button>
+    <audio id="holiday-song" src="assets/Minions_Sing_Jingle_Bells_-_Merry_Christmas_Greeting_Song_(mp3.pm).mp3" preload="none" loop aria-hidden="true"></audio>
   </header>
 
   <main id="top">
-    <section class="hero section-wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Secret Santa · friends &amp; design · v1</p>
-        <h1 id="hero-title">Vard jan,<br><em>one tiny</em><br>revision…</h1>
-        <p class="hero-intro">A designer-style holiday card for my best friend. Our funny facts are still a draft — we’ll decide them together.</p>
-        <a class="button button-dark" href="#stickers">Open the file <span aria-hidden="true">↘</span></a>
-        <p class="signature">Signed, <span data-santa> Your Secret Santa</span></p>
-      </div>
-      <article class="spotlight-scene" aria-label="Secret Santa spotlight card for Vard">
-        <div class="spotlight-photo"><img src="assets/photos/vard-03.png" alt="Vard smiling in a close-up portrait among plants"><span class="photo-label">HOLIDAY FEATURE · 01</span></div>
-        <div class="spotlight-info">
-          <p class="card-kicker">SANTA’S NICE LIST</p>
-          <h2>Vard<br>Ohanyan</h2>
-          <p class="card-role">Designer. Best friend. Neurconnecters.</p>
-          <div class="card-rule"></div>
-          <div class="profile-detail"><span>Official status</span><b>Under festive review ✓</b></div>
-          <div class="profile-detail"><span>Funny facts about us</span><b data-funny-facts>To decide together</b></div>
-          <span class="card-seal" aria-hidden="true">SANTA<br>APPROVED<br><strong>✳</strong></span>
+    <section class="hero section-wrap invitation-hero" aria-labelledby="hero-title">
+      <div class="invitation-envelope">
+        <div class="invitation-paper">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A PERSONAL SECRET SANTA INVITATION</p>
+          <h1 id="hero-title">Vard jan,<br><em>you’re invited.</em></h1>
+          <p class="hero-intro">A little holiday note for my favorite Neurconnecter. Come for the Vienna daydreams, stay for the very serious sticker business.</p>
+          <a class="button button-dark" href="#stickers">Open the file <span aria-hidden="true">↘</span></a>
+          <p class="signature">Signed, <span data-santa>Your Secret Santa</span></p>
+          <figure class="invitation-photo"><img src="assets/photos/vard-03.png" alt="Vard smiling in a close-up portrait among plants"><figcaption>VERY NICE LIST · 01</figcaption></figure>
         </div>
-      </article>
+        <span class="invitation-seal" aria-hidden="true">SANTA<br>APPROVED<br><strong>✳</strong></span>
+      </div>
+    </section>
+
+    <section class="section-wrap vienna-section" id="vienna-guide" aria-labelledby="vienna-title">
+      <div class="section-heading">
+        <p class="eyebrow">A VERY IMPORTANT DECEMBER FIELD TRIP</p>
+        <h2 id="vienna-title">Vard goes to<br><em>Vienna</em></h2>
+        <p class="section-intro">A tiny Vienna guide for the day she takes off.</p>
+      </div>
+      <div class="vienna-slider" id="vienna-slider" role="region" aria-roledescription="carousel" aria-label="Vienna trip guide" tabindex="0">
+        <div class="vienna-slide" id="vienna-slide" aria-live="polite" aria-atomic="true"></div>
+        <div class="vienna-controls">
+          <button class="vienna-arrow" id="vienna-prev" type="button" aria-label="Previous guide slide">←</button>
+          <div class="vienna-dots" id="vienna-dots" aria-label="Choose a guide slide"></div>
+          <button class="vienna-arrow" id="vienna-next" type="button" aria-label="Next guide slide">→</button>
+        </div>
+        <p class="vienna-swipe-hint">Swipe or use the arrows to explore</p>
+      </div>
     </section>
 
     <section class="section-wrap sticker-section" id="stickers" aria-labelledby="stickers-title">
@@ -52,9 +62,10 @@
         <p class="eyebrow">A LITTLE STICKER ARCHIVE</p>
         <h2 id="stickers-title">Our most-used<br><em>stickers</em></h2>
       </div>
-      <div class="sticker-stage">
+      <figure class="sticker-stage">
+        <img class="sticker-reference" src="assets/photos/zoya.png" alt="Zoya’s full sticker-board canvas in Figma, with the Figma frame and toolbar visible">
         <div class="sticker-cloud" id="sticker-cloud" aria-label="Stickers arranged on a canvas"></div>
-      </div>
+      </figure>
     </section>
 
     <section class="photo-section" id="photos" aria-labelledby="photos-title">
