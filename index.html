@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ecdc">
+  <meta name="description" content="A tiny, very official Secret Santa file for Vard Ohanyan.">
+  <title>For Vard jan — a Secret Santa file</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="holiday-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="snowfall" aria-hidden="true">
+    <span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span>
+  </div>
+  <header class="topbar">
+    <span class="topbar-note">NORTH POLE / PRIVATE REVIEW</span>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Jingle Bells">
+      <span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Play Jingle Bells</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Secret Santa · friends &amp; design · v1</p>
+        <h1 id="hero-title">Vard jan,<br><em>one tiny</em><br>revision…</h1>
+        <p class="hero-intro">A designer-style holiday card for my best friend. Our funny facts are still a draft — we’ll decide them together.</p>
+        <a class="button button-dark" href="#stickers">Open the file <span aria-hidden="true">↘</span></a>
+        <p class="signature">Signed, <span data-santa> Your Secret Santa</span></p>
+      </div>
+      <article class="spotlight-scene" aria-label="Secret Santa spotlight card for Vard">
+        <div class="spotlight-photo"><img src="assets/photos/vard-03.png" alt="Vard smiling in a close-up portrait among plants"><span class="photo-label">HOLIDAY FEATURE · 01</span></div>
+        <div class="spotlight-info">
+          <p class="card-kicker">SANTA’S NICE LIST</p>
+          <h2>Vard<br>Ohanyan</h2>
+          <p class="card-role">Designer. Best friend. Neurconnecters.</p>
+          <div class="card-rule"></div>
+          <div class="profile-detail"><span>Official status</span><b>Under festive review ✓</b></div>
+          <div class="profile-detail"><span>Funny facts about us</span><b data-funny-facts>To decide together</b></div>
+          <span class="card-seal" aria-hidden="true">SANTA<br>APPROVED<br><strong>✳</strong></span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-wrap sticker-section" id="stickers" aria-labelledby="stickers-title">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE STICKER ARCHIVE</p>
+        <h2 id="stickers-title">Our most-used<br><em>stickers</em></h2>
+      </div>
+      <div class="sticker-stage">
+        <div class="sticker-cloud" id="sticker-cloud" aria-label="Stickers arranged on a canvas"></div>
+      </div>
+    </section>
+
+    <section class="photo-section" id="photos" aria-labelledby="photos-title">
+      <div class="section-wrap">
+        <div class="section-heading photo-heading">
+          <p class="eyebrow">A LITTLE PHOTO SPOTLIGHT</p>
+          <h2 id="photos-title">Vard, in <em>pictures</em></h2>
+        <p class="section-intro">Three moments from your photo roll, pinned like references on our shared board.</p>
+        </div>
+        <div class="photo-board" id="photo-board" aria-label="Swipe through photo placeholders"></div>
+        <p class="swipe-hint"><span aria-hidden="true">←</span> swipe the board <span aria-hidden="true">→</span></p>
+      </div>
+    </section>
+
+    <section class="section-wrap game-section" id="game" lang="hy" aria-labelledby="game-title">
+      <div class="game-heading section-heading">
+        <p class="eyebrow">ՓՈՐՁԵ՛ՆՔ՝ ՆՈՒՅՆՆ ԵՆՔ ՄՏԱԾՈՒՄ, ԹԵ՞ ՈՉ</p>
+        <h2 id="game-title">Neurconnecters<sup>™</sup></h2>
+        <p class="section-intro" lang="hy">Կարդա իրավիճակը։ Ընտրիր՝ որ սթիքերը կուղարկեիր։ Հետո կտեսնես՝ ես որն էի ընտրել։</p>
+      </div>
+      <div class="game-card" id="game-card">
+        <div class="game-meta"><span id="round-counter" lang="hy">ՓՈՒԼ 1 / 3</span><span>Choose the sticker</span></div>
+        <h3 id="round-scenario"></h3>
+        <p class="game-prompt" lang="hy">Ո՞ր սթիքերն էիր ուղարկելու։</p>
+        <div class="game-choices" id="game-choices"></div>
+        <div class="game-result" id="game-result" aria-live="polite" hidden></div>
+        <button class="button button-red next-round" id="next-round" type="button" hidden>Հաջորդ իրավիճակը <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="section-wrap newspaper-section" id="newspaper" aria-labelledby="newspaper-title">
+      <div class="section-heading">
+        <p class="eyebrow">SANTA’S CHRISTMAS FRONT PAGE</p>
+        <h2 id="newspaper-title">Make a little<br><em>headline news</em></h2>
+        <p class="section-intro">Write a headline, choose a photo, and download your own Christmas newspaper cover.</p>
+      </div>
+      <div class="newspaper-editor">
+        <figure class="newspaper-preview">
+          <canvas id="newspaper-canvas" width="1125" height="1398" role="img" aria-label="Live preview of your personalized Christmas newspaper"></canvas>
+          <figcaption>Live preview · the finished image downloads to your device</figcaption>
+        </figure>
+        <div class="newspaper-controls">
+          <label for="newspaper-headline">Your headline</label>
+          <input id="newspaper-headline" name="newspaper-headline" type="text" maxlength="88" value="YOU ARE MY BEST ACHIEVEMENT OF THE YEAR" autocomplete="off">
+          <label for="newspaper-photo">Your photo</label>
+          <input id="newspaper-photo" name="newspaper-photo" type="file" accept="image/*">
+          <p class="newspaper-help">Preview starts with Vard’s photo. Pick any image to replace it.</p>
+          <p class="newspaper-status" id="newspaper-status" role="status" aria-live="polite">Your headline and photo stay on this device.</p>
+          <button class="button button-red download-newspaper" id="download-newspaper" type="button" disabled>Download your front page ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wish-section" id="wish" aria-labelledby="wish-title">
+      <div class="wish-inner">
+        <p class="eyebrow">ONE FINAL, VERY IMPORTANT BRIEF</p>
+        <h2 id="wish-title">One message Santa<br>needs <em>in words</em></h2>
+        <p class="wish-copy">Vard jan, I speak fluent sticker. But for this one, give me a hint. What would you actually love for Secret Santa?</p>
+        <form name="secret-santa-wish" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="wish-form">
+          <input type="hidden" name="form-name" value="secret-santa-wish">
+          <p class="bot-field" hidden><label>Don’t fill this out <input name="bot-field"></label></p>
+          <label class="sr-only" for="wish-message">Your gift idea, hint, or link</label>
+          <textarea id="wish-message" name="wish" rows="4" maxlength="1200" required placeholder="A gift idea, a hint, a link… all useful. Mystery riddles are also accepted."></textarea>
+          <p class="privacy-note"><span aria-hidden="true">🔒</span> This goes to Santa through the site’s private form inbox.</p>
+          <button class="button button-red send-button" type="submit">Send my wish to Santa 🎁</button>
+          <div class="wish-status" id="wish-status" role="status" aria-live="polite"></div>
+          <div class="santa-reply" id="santa-reply" hidden><span class="reply-label">SANTA HAS SEEN THE BRIEF</span><img src="assets/stickers/favorite.png" alt="Vard’s favorite smiling pink-striped sticker"></div>
+        </form>
+      </div>
+      <div class="wish-stamp" aria-hidden="true">NORTH<br>POLE<br><span>✓</span></div>
+    </section>
+  </main>
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="dialog-caption">
+    <form method="dialog"><button class="dialog-close" aria-label="Close photo preview">×</button></form>
+    <div class="dialog-photo" id="dialog-photo"></div>
+    <p id="dialog-caption"></p>
+  </dialog>
+  <footer><span>Made with care, one revision, and an unreasonable number of reaction stickers.</span><span>© 2026 · <span data-santa>Your Secret Santa</span></span></footer>
+</body>
+</html>
