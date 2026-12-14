@@ -1,0 +1,4 @@
+# Keep Santa’s private drawing references local until explicitly approved.
+/assets/drawing-references/*.png
+/assets/drawing-references/*.jpg
+/assets/drawing-references/*.jpeg

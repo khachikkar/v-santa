@@ -160,6 +160,42 @@
       <p class="making-of-update" id="making-of-update">NEW FEATURES, EVERY WEEK. UPDATE &amp; SEE WHAT’S NEXT.</p>
     </div>
   </section>
+  <section class="drawing-game-section" id="same-prompt-game" aria-labelledby="drawing-game-title">
+    <div class="drawing-game-shell">
+      <div class="drawing-game-heading">
+        <p class="eyebrow">ONE LAST NORTH POLE EXPERIMENT</p>
+        <h2 id="drawing-game-title">Same Prompt,<br><em>Two Drawings</em> 🎨</h2>
+        <p>Five prompts. Two very serious artists. Absolutely no art criticism.</p>
+      </div>
+      <div class="drawing-game-card" id="drawing-game-card">
+        <div class="drawing-game-meta"><span id="drawing-progress">1 / 5</span><span>Draw it your way</span></div>
+        <h3 id="drawing-prompt" tabindex="-1">Santa Claus</h3>
+        <p class="drawing-instructions">Use your finger or mouse. No timer. Undo the last stroke or clear the canvas whenever.</p>
+        <div class="drawing-canvas-frame">
+          <canvas id="vard-drawing" width="512" height="512" tabindex="0" aria-label="Draw the prompt here using your finger or mouse" role="img"></canvas>
+        </div>
+        <div class="drawing-controls" id="drawing-controls">
+          <button class="drawing-button drawing-button-light" id="drawing-undo" type="button" disabled>Undo</button>
+          <button class="drawing-button drawing-button-light" id="drawing-clear" type="button" disabled>Clear</button>
+          <button class="drawing-button drawing-button-primary" id="drawing-reveal" type="button" disabled>Reveal &amp; Compare</button>
+        </div>
+        <p class="drawing-status" id="drawing-status" role="status" aria-live="polite"></p>
+        <div class="drawing-result" id="drawing-result" hidden aria-live="polite">
+          <div class="drawing-pair" id="drawing-pair"></div>
+            <p class="drawing-funny-line" id="drawing-funny-line"></p>
+          <p class="drawing-score" id="drawing-score"></p>
+          <button class="drawing-button drawing-button-primary" id="drawing-next" type="button">Next prompt →</button>
+        </div>
+        <div class="drawing-summary" id="drawing-summary" hidden aria-live="polite">
+          <p class="drawing-summary-kicker">THE NEURCONNECTER ART REPORT</p>
+          <h3>Five prompts. Five masterpieces.</h3>
+          <ol id="drawing-scores"></ol>
+          <p class="drawing-closest" id="drawing-closest"></p>
+          <button class="drawing-button drawing-button-primary" id="drawing-replay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <footer><span>Made with care, one revision, and an unreasonable number of reaction stickers.</span><span>© 2026 · <span data-santa>Your Secret Santa</span></span></footer>
 </body>
 </html>

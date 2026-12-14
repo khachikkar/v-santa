@@ -100,5 +100,14 @@ window.VARD_SANTA_CONTENT = {
     { scenario: "Երկուսս էլ ասում ենք՝ «սա լավ միտք է»՝ ճիշտ նույն պահին։", stickers: ["favorite", "podium", "pink-sweater"], santaPick: "pink-sweater" },
     { scenario: "Արդեն փակում ենք համակարգիչը, բայց հիշում ենք՝ մի բան մոռացել էինք։", stickers: ["navy-suit", "hair-long", "stern"], santaPick: "hair-long" },
     { scenario: "Դու լրիվ անսպասելի պատասխան ես տալիս, հետո ուղարկում քո սիրելի դեմքը։", stickers: ["favorite", "parcel", "elder"], santaPick: "elder" }
-  ]
+  ],
+  drawingGame: {
+    prompts: [
+      { id: "simple-flower", prompt: "A simple flower", image: "assets/drawing-references/1.jpg", funnyLine: "Petal budget: approved. Botanical accuracy: still under review." },
+      { id: "tiktoker-initial", prompt: "The first letter of our favorite TikToker’s name", image: "assets/drawing-references/2.jpg", funnyLine: "North Pole typography has entered the chat." },
+      { id: "car-logo-memory", prompt: "Draw your car logo from memory. No internet.", image: "assets/drawing-references/3.jpg", funnyLine: "Santa’s legal team confirms: this counts as market research." },
+      { id: "merlin", prompt: "Merlin…?", image: "assets/drawing-references/4.jpg", funnyLine: "Merlin predicted this reveal. He declined to explain." },
+      { id: "designer-girl", prompt: "The beautiful designer girl’s name", image: "assets/drawing-references/5.jpg", funnyLine: "Name approved. Kerning sent back for one tiny revision." }
+    ]
+  }
 };
